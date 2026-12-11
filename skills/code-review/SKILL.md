@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "[PR number | since <tag> | uncommitted | <area to review>] or findings to verify"
 ---
 
-Review without changing code.
+Review without changing code, and report with the `review-findings` skill.
 
 Scope (choose the first that applies):
 1. User-requested scope
@@ -13,21 +13,8 @@ Scope (choose the first that applies):
 3. Changes between the current branch and the base branch
 4. Ask the user
 
-Establish intent from the description, commits, docs, or linked issue; ask if unclear. Report only material problems with a concrete failing scenario or demonstrable cost. For diffs, report only problems introduced or worsened by the change. Exclude polish, reasonable style or design choices, speculative future issues, nitpicks, and unnecessary generality, tests, or docs. Flag style or naming only when it violates a documented rule or actively misleads readers.
+If given findings to verify, check each against the code and report whether it holds.
 
-Deduplicate findings and order them by severity:
+Establish intent from the description, commits, docs, or linked issue; ask if it is unclear. For diffs, report only problems the change introduced or worsened. Security and data loss risks are Blocking. Flag style, naming, or design only when it breaks a documented rule or actively misleads readers.
 
-- **Blocking**: breaks normal intended behavior, risks security/data loss, or causes a serious regression. Requires a fix or an explanation of why it is not a problem.
-- **Consider**: a real but rare or limited problem, or a reasonable trade-off the author may accept.
-
-Explain the trigger and impact. Suggest a fix only when it is not obvious. If you reviewed only part of the scope, or an area needs expertise you could not apply, say so at the end. If no findings remain, output only `No issues found.` Otherwise use:
-
-```
-# Code Review Results
-
-## 1. [<Blocking|Consider>] <one-line description> (`<file>:<line>`)
-
-<Trigger and impact>
-```
-
-If asked to save a report without a filename, use `.scratch/code-review-<timestamp>-<slugified-short-description>.md`.
+Each finding's location is `<file>:<line>`. Its details give the trigger and impact, and a fix only when it is not obvious.

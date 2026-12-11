@@ -5,15 +5,22 @@ disable-model-invocation: true
 argument-hint: "<changes to test: branch, tag range, PR, or feature> [build, device, time limit]"
 ---
 
-Test the changes you are asked to review to ensure they are in good shape to roll out to users. Act as a user: go through the available documentation (user guide, release notes, in-app text, work items, etc.) and hit all the new features, changes, and bug fixes, including edge cases and alternate ways of using them. Interact only with visible elements, and view screenshots to confirm what is on screen.
+Follow the `human-in-the-loop` skill.
 
-Test only the changes the user named. Before testing, confirm the installed build contains those changes (version, commit, or branch) and is not a different branch. If the user gives a time limit or asks for a smoke test, cover only the major changes, but keep the same tracking files below.
+Test the named changes as a user would, to judge whether they are ready to roll out. Use the available documentation (user guide, release notes, in-app text, work items) to find every new feature, change, and bug fix, and exercise each, including edge cases and alternate paths. Interact only with visible elements, and confirm what is on screen with screenshots.
 
-If you have the option to test with multiple build types, prefer a release or staging build over a debug build. Follow any build, URL, or device instructions from the user. Use an emulator unless told otherwise. On a physical device, do not install builds or change settings unless the user said you may, and say when you are done with it so they can unplug it. How you automate interactions depends on the target platform and installed tools. Other skills may be available to help.
+Test only the changes the user named. Before testing, confirm the installed build contains them (version, commit, or branch). For a smoke test or under a time limit, cover only the major changes, with the same tracking files.
 
-You can write automated tests to help, but do not modify the code under test, except temporary log statements when the user allows them (remove them afterward). If you find a bug, report it in the QA findings and let the developers fix it.
+If the user has not given the scope, build, URL, device, or time limit and you cannot determine them, ask before testing. Follow the user's build, URL, and device instructions. Otherwise prefer a release or staging build over a debug build, and use an emulator. On a physical device, do not install builds or change settings unless the user said you may, and tell them when you are done so they can unplug it.
 
-Create `.scratch/<name-for-review>-qa/TODO.md` and `.scratch/<name-for-review>-qa/review.md` before running the first test. Use the following template for `review.md`:
+You may write automated tests to help. Do not modify the code under test, except temporary log statements the user allows (remove them afterward). Report bugs in the findings; let the developers fix them.
+
+## Tracking
+Before the first test, create `.scratch/<name-for-review>-qa/TODO.md` with one item per scenario (including edge cases and alternate paths), and `.scratch/<name-for-review>-qa/review.md` from the template below. `TODO.md` is your task list. Keep both current so another reviewer can resume:
+- Before running a scenario, decide its correct result from the documentation, the previous release, or consistency with the rest of the app, not from what the build does. Mark it `[~]` and save.
+- When it finishes, add its result to `review.md` in the same turn and mark it `[x]` if complete or `[!]` if blocked or failed.
+
+Watch the logs for crashes, errors, and warnings even when the screen looks right. For each failure, record the build, device, exact steps, expected and actual results, and how often it reproduces.
 
 ```markdown
 # <Release Version Name> QA Findings
@@ -43,18 +50,3 @@ Put detailed stack traces, screenshots (use markdown images), etc. here. Screens
 ### Appendix B
 ...
 ```
-
-# Process
-
-## 1. Set up tracking
-Create a TODO item for each test scenario, including edge cases and alternate user paths.
-
-Before running a scenario, decide what the correct result is from the documentation, the previous release, or consistency with the rest of the app, not from what the build does. Mark a scenario's item in progress (change `[ ]` to `[~]`) and save `TODO.md` immediately before starting it, including each scenario in a batch.
-
-## 2. Run the tests
-Run scenarios individually, or in small batches when they are independent or share setup, state, or tooling. Do not batch scenarios when one depends on another's result, changes shared state in a way that affects the others, or would make progress ambiguous.
-
-Capture screenshots, logs, and reproduction details while testing. Watch the logs for crashes, errors, and warnings even when the screen looks correct. For each failure, record the build, device, exact steps, expected and actual results, and how often it reproduces. As each scenario finishes, in the same turn, add its `PASS`, `FAIL`, `PARTIAL`, or `NOT TESTED` result to `review.md` and mark its TODO item `[x]` if complete or `[!]` if blocked or failed. If testing is interrupted, leave both files showing the completed and in-progress scenarios so another reviewer can resume.
-
-## 3. Finish the review
-When testing is complete, check both files: every TODO item has a terminal status, every tested scenario has one clear result in `review.md`, every `FAIL` and `PARTIAL` includes the appendix details, assets are linked correctly, and no findings or blocked tests are missing. Resolve any discrepancies.

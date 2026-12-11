@@ -4,9 +4,11 @@ description: Use when asked to identify the root cause of a bug or write a bug r
 argument-hint: "<bug report, issue URL, stack trace, logs, or suspected finding>"
 ---
 
-Reproduce a bug report and identify the root cause. Don't rely solely on code inspection unless it is very obvious from the code.
+Follow the `human-in-the-loop` skill.
 
-Once you are finished with your investigation, write a detailed report in the format below. The report must be self-contained, since it may be pasted into an issue tracker without the code. The tests are only a means of confirmation, so don't reference them or their file paths in the report. Write the reproduction steps so that someone can follow them by hand or turn them into a regression test later.
+Reproduce the reported bug and find its root cause. Confirm the cause with a failing test or script unless the code makes it obvious.
+
+Then write a report in the format below. It may be pasted into an issue tracker for readers without the code, so it must stand alone: do not reference your tests or their paths, and write reproduction steps a person can follow by hand or turn into a regression test.
 
 ```markdown
 A brief description of the bug.
@@ -36,4 +38,4 @@ If applicable.
 A description of the proposed solution to fix the bug, if applicable.
 ```
 
-If asked to save a report without a filename, use `.scratch/bug-investigation-<slugified-short-description>.md`.
+If asked to save the report without a filename, use `.scratch/bug-investigation-<slugified-short-description>.md`.

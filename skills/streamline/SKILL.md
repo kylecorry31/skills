@@ -1,39 +1,28 @@
 ---
 name: streamline
-description: Question requirements and suggest what to delete, default, or automate to reduce the complexity and the steps, decisions, and input a system asks of its users.
+description: Question requirements and suggest what to delete, default, automate, or refactor to reduce the complexity of code and the steps, decisions, and input a system asks of its users.
 disable-model-invocation: true
 argument-hint: "<code, feature, or workflow> [constraints]"
 ---
 
-Review the target in three steps, in order. Eliminate before improving: do not suggest simplifying anything an earlier step would delete. Measure cognitive load, number of actions, and moving parts, not code size or visual polish. Make no changes: deleting a requirement changes behavior, so the user decides what to adopt.
+Ask questions as the `human-in-the-loop` skill describes.
+
+Review the target in three steps, in order. Eliminate before improving: do not suggest simplifying anything an earlier step would delete. Measure complexity: cognitive load, number of actions, and moving parts, not visual polish. Make no changes unless the user asks you to apply suggestions.
 
 # 1. Question the requirements
+Walk the real flow in the code, UI text, and docs, reading what each option does rather than what its label says. Count the actions on the common path. Trace each element, and each input a person must supply, to the requirement that justifies it, using callers, config, tests, docs, and `git log`/`git blame`.
 
-Walk the real flow in the code, UI text, and docs, and read what each option does, not what its label says. Count the actions on the common path. Trace each element to the requirement that justifies it, using callers, config, tests, docs, and `git log`/`git blame`. Treat every input a person must supply as a requirement to challenge.
-
-Ask the user about what the code, docs, and history cannot answer: the primary workflow and how users mainly use it, and any requirement whose origin or necessity you cannot determine. Ask before suggesting anything, with the harness's question tool, not in plain text. Put your recommended answer first in each question's options, and batch independent questions into one call.
+If the code, docs, and history do not settle the primary workflow or why a requirement exists, ask before suggesting anything.
 
 # 2. Delete
+For each element, ask what breaks without it and whether it exists only to compensate for another element. Typical candidates: options with no users or one value in practice; abstractions serving one caller or a hypothetical need; dependencies and wrappers covering a small need; retries, fallbacks, caches, and defensive checks hiding a fixable root cause; tests and code that exist only to support a complicated design; steps that could be dropped rather than automated.
 
-For each element, ask what breaks if it is removed and whether it exists only to compensate for another element. Look for:
-- Features, options, and flags with no users or only one value in practice
-- Abstractions, layers, and services serving one caller or a hypothetical future need
-- Dependencies, middleware, and wrappers covering a small or removable need
-- Retries, fallbacks, caches, and defensive checks hiding a root cause that can be fixed
-- Tests and code that exist only to support a complicated design
-- Steps and prompts that could be dropped rather than automated
-
-Keep what provides essential reliability, security, observability, or maintainability. The goal is minimum necessary complexity, not minimum code. Demote rather than remove a capability some users need.
+Keep what provides essential reliability, security, observability, or maintainability: the goal is minimum necessary complexity, not minimum code. Demote rather than remove a capability some users need.
 
 # 3. Simplify
+Simplify what remains, preferring skipping work over speeding it up or automating it: merge steps and flatten structure; default, infer, detect, pre-fill, or sync inputs instead of asking for them; automate decisions that need no user; move blocking work off the common path, and remove repeated waits and round trips. Make the remaining code as simple and idiomatic as possible, preserving behavior (report bugs separately rather than fixing them) and optimizing for readability, not line count.
 
-Simplify what remains, preferring skipping work over making it faster or automating it. Look for:
-- Steps that can be merged and structure that can be flattened
-- Inputs that can be defaulted, inferred from context, detected, pre-filled, or synced instead of asked for or typed
-- Actions or decisions that can be automated without user intervention
-- Speed ups on the common path, such as blocking steps that could happen in the background, repeated waits for the same data, and round trips or screens between the user and the result
-
-Do not infer or automate anything destructive, irreversible, or visible to others unless it can be undone. Never bypass permission or consent prompts.
+Do not infer or automate anything destructive, irreversible, or visible to others unless it can be undone, and do not bypass permission or consent prompts.
 
 # Report
 
