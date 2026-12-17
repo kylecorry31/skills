@@ -1,5 +1,5 @@
 ---
-name: clarify-requirements
+name: interview
 description: Interview the user until the requirements for a feature, change, or plan are clear.
 disable-model-invocation: true
 argument-hint: "<feature, change, or plan>"
