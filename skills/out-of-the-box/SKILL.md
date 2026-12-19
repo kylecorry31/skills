@@ -13,14 +13,14 @@ Offer ideas the user has not thought of and alternatives to their current approa
 
 ## Ideas
 - Skip the standard moves (tuning, a bigger model, the obvious library) and anything already tried or ruled out. Look to other fields, data the project has but does not use, or posing the problem differently.
-- Give a short table of 3 to 7 ideas, most practical first, the wildest labeled as such.
+- Give a short table of 3 to 7 ideas, most practical first, the wildest labeled as such. Number the rows so the user can refer to ideas by number. Keep numbering continuous across rounds (do not restart at 1).
 
-| Idea | Why it might work | Catch |
-| --- | --- | --- |
-| One line | What it uses and why it could help | How it could fail |
+| # | Idea | Why it might work | Catch |
+| --- | --- | --- | --- |
+| 1 | One line | What it uses and why it could help | How it could fail |
 
 - Mark claims that are your inference. Do not invent numbers.
-- End by saying which one you would look at first and why, in a line.
+- End by saying which one (by number) you would look at first and why, in a line.
 
 ## Further rounds
-Do not repeat ideas already offered or rejected. When they like one or ask for "the same spirit", give more like it.
+Do not repeat ideas already offered or rejected. Continue numbering from the last idea so earlier numbers stay valid. When they like one or ask for "the same spirit", give more like it.
