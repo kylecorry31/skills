@@ -7,7 +7,7 @@ argument-hint: "<changes to test: branch, tag range, PR, or feature> [build, dev
 
 Follow the `human-in-the-loop` skill.
 
-Test the named changes as a user would, to judge whether they are ready to roll out. Use the available documentation (user guide, release notes, in-app text, work items) to find every new feature, change, and bug fix, and exercise each, including edge cases and alternate paths. Interact only with visible elements, and confirm what is on screen with screenshots.
+Run acceptance testing on the named changes to assess release readiness. Use the available documentation (user guide, release notes, in-app text, work items) to find every new feature, change, and bug fix, and exercise each, including edge cases and alternate paths. Interact only with visible elements, and confirm what is on screen with screenshots.
 
 Test only the changes the user named. Before testing, confirm the installed build contains them (version, commit, or branch). For a smoke test or under a time limit, cover only the major changes, with the same tracking files.
 
@@ -17,10 +17,10 @@ You may write automated tests to help. Do not modify the code under test, except
 
 ## Tracking
 Before the first test, create `.scratch/<name-for-review>-qa/TODO.md` with one item per scenario (including edge cases and alternate paths), and `.scratch/<name-for-review>-qa/review.md` from the template below. `TODO.md` is your task list. Keep both current so another reviewer can resume:
-- Before running a scenario, decide its correct result from the documentation, the previous release, or consistency with the rest of the app, not from what the build does. Mark it `[~]` and save.
+- Before running a scenario, define its test oracle from the documentation, previous release, or app conventions—not from the build's current behavior. Mark it `[~]` and save.
 - When it finishes, add its result to `review.md` in the same turn and mark it `[x]` if complete or `[!]` if blocked or failed.
 
-Watch the logs for crashes, errors, and warnings even when the screen looks right. For each failure, record the build, device, exact steps, expected and actual results, and how often it reproduces.
+Watch the logs for crashes, errors, and warnings even when the screen looks right. For each failure, record the build, device, exact steps, expected and actual results, and its reproduction rate.
 
 ```markdown
 # <Release Version Name> QA Findings

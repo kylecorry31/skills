@@ -9,10 +9,10 @@ Offer ideas the user has not thought of and alternatives to their current approa
 ## Before
 - Find what they have already built, tried, or ruled out, and the hard constraints (budgets, banned dependencies, the measure of success). Ask only what you cannot find, as the `human-in-the-loop` skill describes.
 - Treat constraints as binding. An idea that breaks one does not count.
-- Say in a line what their current approach assumes and whether it holds. Include at least one idea that drops or reverses an assumption. If their approach beats every alternative you found, say so.
+- State the core assumption of their current approach in one line and whether it holds. Include at least one first-principles idea that drops or inverts it. If their approach beats every alternative you found, say so.
 
 ## Ideas
-- Skip the standard moves (tuning, a bigger model, the obvious library) and anything already tried or ruled out. Look to other fields, data the project has but does not use, or posing the problem differently.
+- Skip the standard moves (tuning, a bigger model, the obvious library) and anything already tried or ruled out. Look to cross-domain analogies, untapped data, or problem reframing.
 - Give a short table of 3 to 7 ideas, most practical first, the wildest labeled as such. Number the rows so the user can refer to ideas by number. Keep numbering continuous across rounds (do not restart at 1).
 
 | # | Idea | Why it might work | Catch |

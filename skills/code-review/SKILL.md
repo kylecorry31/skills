@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "[PR number | since <tag> | uncommitted | <area to review>] or findings to verify"
 ---
 
-Review without changing code, and report with the `review-findings` skill.
+Perform a read-only review, and report with the `review-findings` skill.
 
 Scope (choose the first that applies):
 1. User-requested scope

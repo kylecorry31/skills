@@ -15,12 +15,12 @@ Walk the real flow in the code, UI text, and docs, reading what each option does
 If the code, docs, and history do not settle the primary workflow or why a requirement exists, ask before suggesting anything.
 
 # 2. Delete
-For each element, ask what breaks without it and whether it exists only to compensate for another element. Typical candidates: options with no users or one value in practice; abstractions serving one caller or a hypothetical need; dependencies and wrappers covering a small need; retries, fallbacks, caches, and defensive checks hiding a fixable root cause; tests and code that exist only to support a complicated design; steps that could be dropped rather than automated.
+For each element, ask what breaks without it and whether it exists only to compensate for another element. Typical candidates: options with no users or one value in practice; single-use or speculative abstractions (YAGNI); dependencies and wrappers covering a small need; retries, fallbacks, caches, and defensive checks hiding a fixable root cause; tests and code that exist only to support a complicated design; steps that could be dropped rather than automated.
 
-Keep what provides essential reliability, security, observability, or maintainability: the goal is minimum necessary complexity, not minimum code. Demote rather than remove a capability some users need.
+Keep what provides essential reliability, security, observability, or maintainability: the goal is minimal accidental complexity, not minimum code. Demote rather than remove a capability some users need.
 
 # 3. Simplify
-Simplify what remains, preferring skipping work over speeding it up or automating it: merge steps and flatten structure; default, infer, detect, pre-fill, or sync inputs instead of asking for them; automate decisions that need no user; move blocking work off the common path, and remove repeated waits and round trips. Make the remaining code as simple and idiomatic as possible, preserving behavior (report bugs separately rather than fixing them) and optimizing for readability, not line count.
+Simplify what remains, preferring skipping work over speeding it up or automating it: merge steps and flatten structure; default, infer, detect, pre-fill, or sync inputs instead of asking for them; automate decisions that need no user; move blocking work off the common path, and remove repeated waits and round trips. Refactor the remaining code to be simple and idiomatic (report bugs separately rather than fixing them), optimizing for readability, not line count.
 
 Do not infer or automate anything destructive, irreversible, or visible to others unless it can be undone, and do not bypass permission or consent prompts.
 

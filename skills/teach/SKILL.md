@@ -20,7 +20,7 @@ Before the first chapter, ask what you cannot tell: what they already know, what
 - Tailor each chapter to what they have shown: skip only what they have proven, add examples where answers showed gaps, and say what you adjusted. At chapter boundaries, say in a line or two what they have shown and what the next chapter assumes.
 - Define easily confused terms side by side: what decides each and why both exist.
 - Give a real-world analogy plus a few "if you know X, this is similar" comparisons, and say where each breaks down.
-- Use concrete worked examples from start to finish: real input, every intermediate value, the result. Carry one example through the chapters; add a second when the first hides an edge case.
+- Use concrete worked examples from start to finish: real input, every intermediate value, the result. Keep one running example across chapters; add a second when the first hides an edge case.
 - Use a diagram or small interactive when it shows the mechanism better than prose: one idea per visual, few controls.
 - If they say something is confusing, remove detail, split it into smaller steps, or state the one idea plainly first. Do not add more.
 - Compute every number from the source or a script on the real data; no remembered or placeholder values.
@@ -37,7 +37,7 @@ Answers may be dictated: long, loose, with false starts. Grade the gist and the 
 
 If they say they already know a chapter, skip the check-in, note it in the record, and move on.
 
-**Capstone.** After the last chapter, ask for an explain-back of the whole topic. Write a checklist of the steps and key terms a complete answer needs, grade against it, and follow up on each omission.
+**Capstone.** After the last chapter, ask for an explain-back of the whole topic. Write a rubric of the steps and key terms a complete answer needs, grade against it, and follow up on each omission.
 
 ## Tangents
 They can ask questions at any time. Link answers to what they already know. Keep a list of questions you still owe; when a tangent ends, say what is open and return to it. If a tangent exposes a gap, add a question for it.

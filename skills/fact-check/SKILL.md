@@ -11,7 +11,7 @@ Put working files in the session's scratch directory if the harness provides one
 
 1. Save the text to check, verbatim (only the requested section, if one was named), to `<tmp>/fact-check-source-<slug>-<timestamp>.txt`.
 2. Identify each verifiable factual claim as an exact substring of that text. The report highlights claims by exact match, so a paraphrased claim will not appear.
-3. Check each claim against the user's sources, or authoritative online sources if none were given. Use multiple independent sources where they exist, and say when only one was found.
+3. Check each claim against the user's sources, or authoritative online sources if none were given. Corroborate with independent sources where available; flag single-sourced claims.
 4. Write the results to `<tmp>/fact-check-result-<slug>-<timestamp>.json`:
 
    ```json
