@@ -53,7 +53,9 @@ def text_fragment_url(source: str, quote_text: str) -> str:
 
     parts = urlsplit(source)
     anchor = parts.fragment.split(":~:", 1)[0]
-    fragment = f"{anchor}:~:text={quote(excerpt, safe='')}"
+    # quote() never encodes "-", which text fragments treat as syntax.
+    encoded = quote(excerpt, safe="").replace("-", "%2D")
+    fragment = f"{anchor}:~:text={encoded}"
     return urlunsplit((parts.scheme, parts.netloc, parts.path, parts.query, fragment))
 
 

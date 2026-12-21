@@ -9,9 +9,8 @@ Perform a read-only review, and report with the `review-findings` skill.
 
 Scope (choose the first that applies):
 1. User-requested scope
-2. Uncommitted changes
-3. Changes between the current branch and the base branch
-4. Ask the user
+2. Changes between the current branch and the base branch, including uncommitted and untracked changes
+3. Ask the user
 
 If given findings to verify, check each against the code and report whether it holds.
 

@@ -6,7 +6,7 @@ argument-hint: "<bug report, issue URL, stack trace, logs, or suspected finding>
 
 Follow the `human-in-the-loop` skill.
 
-Reproduce the reported bug and find its root cause. Confirm the cause with a failing test or script unless the code makes it obvious.
+Reproduce the reported bug and find its root cause. Confirm the cause with a failing test or script unless the code makes it obvious. Do not fix the bug, and remove your temporary tests and scripts when you finish.
 
 Then write a report in the format below. It may be pasted into an issue tracker for readers without the code, so it must stand alone: do not reference your tests or their paths, and write reproduction steps a person can follow by hand or turn into a regression test.
 
