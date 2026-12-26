@@ -35,12 +35,21 @@ Keep these goals distinct from user needs, facts, and assumptions. If a goal con
 
 # 4. Check the facts and assumptions
 
-Show **Facts and assumptions** before proposing solutions. Include only points that could change the decision. For example:
+Before proposing solutions, present two separate Markdown tables. Include only points that could change the decision.
 
-- **Fact** — The hiker you interviewed wants to reach the trailhead before visibility drops. Their example establishes this need for them.
-- **Assumption** — Sunset is a useful cutoff for trail visibility. If it isn't, a precise sunset countdown could still leave hikers guessing when to turn back.
+**Facts**
 
-Give the evidence for each fact. Check assumptions where possible. Keep deliberate requirements separate and honor them unless the user changes them. Agreement on a problem establishes review scope. Its prevalence needs separate evidence.
+| Fact | Evidence |
+|---|---|
+| The hiker wants to reach the trailhead before visibility drops. | The hiker described this goal in the interview. |
+
+**Assumptions**
+
+| Assumption | What changes if it's false | How to check |
+|---|---|---|
+| Sunset is a useful cutoff for trail visibility. | A sunset countdown alone may leave hikers unsure when to turn back. | Compare sunset with reported visibility on representative trails. |
+
+Check assumptions where possible. Keep deliberate requirements separate and honor them unless the user changes them. Agreement on a problem establishes review scope. Its prevalence needs separate evidence.
 
 Ask and wait when the user's experience, priorities, or constraints would change the answer. Explain the choice in everyday terms. For uncertainties requiring observation, suggest a cheap test and state how the result would affect your recommendation. If no user judgment is needed, continue without asking for blanket approval.
 
