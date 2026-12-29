@@ -1,23 +1,19 @@
 ---
 name: review-findings
-description: Use when reporting the findings of a review, such as a code or translation review.
+description: Use when reviewing code or reporting bugs, even if nothing is wrong, or when asked to merge, reclassify, or prioritize findings. Skip when another skill defines the report format.
+argument-hint: "[findings or reports to organize]"
 ---
 
-Report only real problems: each finding needs a concrete trigger and impact. No findings is a fine result; then output only `No issues found.`, plus any note on partial coverage. When verifying supplied findings, list each one with whether it holds and why, including those that do not.
+Report only real problems, each with a concrete trigger and impact. Number them in priority order:
 
-- **Blocking**: gives wrong, unsafe, or broken results in normal use, or is a serious regression. Needs a fix or an explanation of why it is not a problem.
-- **Consider**: a real but rare, minor, or limited problem, or a trade-off the author may accept.
+- **Blocking:** gives wrong, unsafe, or broken results in normal use, or is a serious regression.
+- **Consider:** a real problem that is rare or minor, or a trade-off the user may accept.
 
-Number the findings and order them by severity. The review that uses this format says what a finding's location and details hold.
-
-```
-# <Review type> Results
-
+```markdown
 ## 1. [<Blocking|Consider>] <one-line description> (<location>)
-
-<details>
+<trigger, impact, and a fix if it isn't obvious>
 ```
 
-If you covered only part of the scope or lacked needed expertise, say so at the end.
+When merging earlier reports, check each finding against the current code. Drop fixed findings and combine duplicates, then reclassify and renumber the whole list. Say what you dropped and why.
 
-If asked to save the report without a filename, use `.scratch/<review-type>-<timestamp>-<slugified-short-description>.md`.
+If there are no real problems, say `No issues found.` Say what you didn't cover. If asked to save the report without a filename, use `.scratch/<review-type>-<slug>.md`.
