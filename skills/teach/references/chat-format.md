@@ -1,27 +1,14 @@
 # Chat format
 
-Keep chat short; detail goes on the lesson page.
+Keep chat short, and put the detail on the lesson page.
 
-## Starting a session
-Say where the lesson is saved, then:
+**At the start:** say where the lesson is saved, show the outline with one line per lesson, and give the first lesson's summary. Say that the outline may change.
 
-**Preliminary outline (it may change based on your answers):**
-1. [Chapter 1: one line on what it covers]
-2. [Chapter 2]
+**For each lesson, give:**
+- **Problem:** what it solves, with a real number.
+- **Idea:** one sentence.
+- **On the page:** the interactive example and the worked example's result.
+- **Sources:** labeled primary, secondary, or own inference.
+- **Your turn:** one explain-back or worked-step question.
 
-Then chapter 1's brief.
-
-## Each chapter
-**Chapter [N] in brief**
-- **Problem:** [what it solves, with a real number]
-- **Idea:** [the mechanism in one sentence]
-- **Page contents:** [the interactive and the worked example, with the example's result in a few words]
-
-**Sources:** [key sources, each labeled primary, secondary, or own explanation]
-
-**Open items** (only if any): [unverified claims and what you will check; numbers you derived yourself]
-
-**Your turn:** [One question asking them to explain the chapter or show a calculation's steps. Say a guess is fine and the next chapter will build on their answer.]
-
-## After an answer
-Say the answer and evaluation are saved, give the grade, then offer the next chapter and say how you are adjusting it and any outline change.
+**After an answer:** confirm it is saved, grade it, offer the next lesson, and mention any change to the outline.

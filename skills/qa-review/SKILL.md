@@ -1,52 +1,38 @@
 ---
 name: qa-review
-description: Use when asked to perform a QA review of changes
+description: Use when asked to perform a QA review of changes.
 disable-model-invocation: true
-argument-hint: "<changes to test: branch, tag range, PR, or feature> [build, device, time limit]"
+argument-hint: "<changes: branch, tag range, PR, or feature> [build, device, time limit]"
 ---
 
-Follow the `human-in-the-loop` skill.
+Run acceptance tests on the named changes, including edge cases and alternate paths, based on the docs, release notes, and issues. Interact only with visible elements. Take screenshots often, and watch the logs for crashes, errors, and warnings.
 
-Run acceptance testing on the named changes to assess release readiness. Use the available documentation (user guide, release notes, in-app text, work items) to find every new feature, change, and bug fix, and exercise each, including edge cases and alternate paths. Interact only with visible elements, and confirm what is on screen with screenshots.
+- Confirm the installed build contains the target changes. Choose reasonable defaults, and ask only when a missing detail would change the testing.
+- Prefer a release/staging build and an emulator. On a physical device, get permission before you install builds or change settings, and tell the user when you are done with it.
+- Do not change the code under test, except for approved temporary logging that you remove afterward. You may add helper tests.
 
-Test only the changes the user named. Before testing, confirm the installed build contains them (version, commit, or branch). For a smoke test or under a time limit, cover only the major changes, with the same tracking files.
+## Manual checklist
+If the user wants to test it themselves, don't run the tests. Write `.scratch/qa/<name>/checklist.md` with checkboxes, each giving the steps and expected result. Group checks by where they happen, such as at a desk or outdoors, and combine checks that can be done together. List any setup first. Skip the sections below.
 
-If the user has not given the scope, build, URL, device, or time limit and you cannot determine them, ask before testing. Follow the user's build, URL, and device instructions. Otherwise prefer a release or staging build over a debug build, and use an emulator. On a physical device, do not install builds or change settings unless the user said you may, and tell them when you are done so they can unplug it.
+## Live tracking
+Before testing, create `.scratch/qa/<name>/TODO.md`, with one line per scenario or edge case, and `.scratch/qa/<name>/review.md`. Update both after every test so the user can follow along.
+- **Before each test:** decide the expected behavior from docs and conventions, not from the current build. Mark the test `[~]` and save.
+- **After each test, before starting the next:** save its screenshots to `.scratch/qa/<name>/assets/`. Add its result and gallery row to `review.md`. Mark it `[x]` for done or `[!]` for failed or blocked in `TODO.md`.
 
-You may write automated tests to help. Do not modify the code under test, except temporary log statements the user allows (remove them afterward). Report bugs in the findings; let the developers fix them.
-
-## Tracking
-Before the first test, create `.scratch/<name-for-review>-qa/TODO.md` with one item per scenario (including edge cases and alternate paths), and `.scratch/<name-for-review>-qa/review.md` from the template below. `TODO.md` is your task list. Keep both current so another reviewer can resume:
-- Before running a scenario, define its test oracle from the documentation, previous release, or app conventions—not from the build's current behavior. Mark it `[~]` and save.
-- When it finishes, add its result to `review.md` in the same turn and mark it `[x]` if complete or `[!]` if blocked or failed.
-
-Watch the logs for crashes, errors, and warnings even when the screen looks right. For each failure, record the build, device, exact steps, expected and actual results, and its reproduction rate.
-
+## `review.md` format
 ```markdown
-# <Release Version Name> QA Findings
+# <Release/Change> QA Findings
 
 ## Test Results
-
-### <Feature 1>
-- **PASS**: Describe what was tested (include commit/issue/PR number) and why you believe it behaved as expected. No appendix needed.
-- **FAIL**: Describe what was tested (include commit/issue/PR number) and why you believe it did not behave as expected. Include repro steps, stack traces, screenshots, and other details that a developer would find useful to fix this in the Appendix section. Include the Appendix letter here.
-- **PARTIAL**: Describe what was tested (include commit/issue/PR number) and why you are unsure if it behaved as expected or not. Include repro steps, stack traces, screenshots, and other details that a developer would find useful to fix this in the Appendix section. Include the Appendix letter here.
-- **NOT TESTED**: Describe what you couldn't test and why. Provide steps for how to test this manually if possible. No appendix needed.
-
-### <Feature 2>
-...
-
-### <Feature 3>
-...
-
-### Misc. Features
-You can put small changes here rather than creating feature sections. Use the same format as the feature sections.
+### <Feature>
+- **PASS / FAIL / PARTIAL / NOT TESTED**: What was tested (commit/issue/PR) and result. For FAIL/PARTIAL, link Appendix letter with repro steps, build/device, repro rate, logs, and screenshots. List blocked scenarios as NOT TESTED here and in the gallery, with why and how to test manually.
 
 ## Appendix
-
 ### Appendix A
-Put detailed stack traces, screenshots (use markdown images), etc. here. Screenshots and other large assets can be stored in `.scratch/<name-for-review>-qa/assets/`.
+<Repro steps, stack traces, logs, screenshots>
 
-### Appendix B
-...
+## Screenshot Gallery
+| Test | Status | Screenshot | What was verified |
+| --- | --- | --- | --- |
+| <Scenario> | PASS/FAIL/PARTIAL/NOT TESTED | ![label](assets/file.png) or reason blocked | <brief note> |
 ```
