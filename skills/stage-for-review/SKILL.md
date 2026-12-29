@@ -4,14 +4,13 @@ description: Use when the user asks to stage changes for review or split them in
 argument-hint: "[what to stage first]"
 ---
 
-If there are multiple areas of change, stage just one so the user can review it in isolation, and prepare the next so they can just say "next". Group changes in a logical batch that optimizes for review: one fix or feature per batch, even when several are small or in the same area, and each batch should work if it shipped without the rest. Do not commit, and leave what they already staged alone. On "next", treat what is staged as reviewed and stage the next batch on top of it.
+Stage one fix or feature at a time so the user can review it alone. Do not commit, and leave already staged changes alone. When the user says "next", stage the next batch on top.
 
-Suggest a commit name for every batch, following the format of the user's recent commits in that repo.
+Do not run tests or builds for each batch. Test the full change once, and reuse current results if you have them.
 
-Show progress with every batch: how many batches the user has committed out of the total, with the percentage and a text bar, like this:
-
-**Progress: 16 of 46 batches committed (35%)**, with batch 17 staged now.
-
-`███████░░░░░░░░░░░░░` 16/46
-
-If the total changes, say why.
+For each batch, give:
+- **Progress:** `X of Y batches committed (Z%)` with a text bar (`███░░░`). Count only batches you can find in Git history. List staged batches separately, and explain any change in the total.
+- **Summary:** what changed and why.
+- **Review order:** the order to read the files in.
+- **Focus areas:** where to look most closely. Start each one with its `file:line`, then say what to check there.
+- **Suggested commit message:** in the style of the repo's recent commits.
