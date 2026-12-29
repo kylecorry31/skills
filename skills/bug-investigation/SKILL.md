@@ -1,41 +1,28 @@
 ---
 name: bug-investigation
-description: Use when asked to identify the root cause of a bug or write a bug report. Do not use if the bug is already known or trivial.
-argument-hint: "<bug report, issue URL, stack trace, logs, or suspected finding>"
+description: Use when asked to identify the root cause of a bug or write a bug report. Do not use if already known or trivial.
+argument-hint: "<bug report, issue URL, stack trace, or logs>"
 ---
 
-Follow the `human-in-the-loop` skill.
+Reproduce the bug and find its root cause. Confirm the cause with a failing test or script unless it is obvious. Do not fix the bug. Delete temporary tests and scripts afterward.
 
-Reproduce the reported bug and find its root cause. Confirm the cause with a failing test or script unless the code makes it obvious. Do not fix the bug, and remove your temporary tests and scripts when you finish.
-
-Then write a report in the format below. It may be pasted into an issue tracker for readers without the code, so it must stand alone: do not reference your tests or their paths, and write reproduction steps a person can follow by hand or turn into a regression test.
+Write a standalone issue report with manual reproduction steps. Leave out temporary tests and paths. If asked to save it without a filename, use `.scratch/bugs/bug-investigation-<slug>.md`.
 
 ```markdown
-A brief description of the bug.
+<Brief description>
 
 ## Actual Behavior
-...
-
 ## Expected Behavior
-...
-
 ## Root Cause
-...
-
+Cite evidence. Label unconfirmed explanations as hypotheses.
 ## Introduced
-The commit or release that introduced the bug (if easy to find or the user explicitly asked for it).
-
+If readily available or requested, give the commit that introduced it, the first affected release, and how long ago that shipped. Say so if it is unreleased.
 ## Ruled Out
-If you were unable to reproduce the bug or identify its root cause, explain what you tried and why it didn't work.
-
+If the cause is unresolved, list what you tried and why it didn't work.
 ## Reproduction Steps
 1. ...
-
 ## Stack Trace
 If applicable.
-
 ## Suggested Fix
-A description of the proposed solution to fix the bug, if applicable.
+If applicable.
 ```
-
-If asked to save the report without a filename, use `.scratch/bug-investigation-<slugified-short-description>.md`.
