@@ -4,25 +4,14 @@ description: Use when evaluating whether a translation is accurate.
 argument-hint: "<source and translated text, files, or directories>"
 ---
 
-Review whether a translation is accurate, and report with the `review-findings` skill. Do not edit the source or translated text.
+This review is read-only. Ask for the source or translation if either is missing.
 
-You need both the source and the translated text; ask for whichever is missing.
+Flag only translations that should not ship. Examples are a changed or misleading meaning, a reversed negation, a wrong number or unit, an altered warning, or a broken placeholder or HTML tag. Ignore normal differences in grammar, word order, and pluralization.
 
-Report only issues a reader of the translation would notice or be misled by.
+For each finding, give:
+- The key or location, if available.
+- The source and the translation, quoted verbatim. Drop the finding if the quotes don't support it.
+- A literal backtranslation into the source language that keeps any errors and ambiguity.
+- Why it should not ship. Say so if you are unsure about a nuance in the target language.
 
-- **Blocking** examples: changed meaning, reversed negation, changed number or unit, altered condition or warning, or a missing, altered, or misordered placeholder (`%s`, `%1$d`).
-- **Consider** examples: added or omitted detail, a tone shift that changes user-facing meaning, a lost HTML or format tag, or a region-specific idiom or spin not in the source.
-
-Not issues: grammatical restructuring, word order, pluralization, and articles or pronouns the target language requires.
-
-Quote the source and translated text exactly as they appear in the input, and drop any finding those quotes cannot support. Judge the translation itself, not your back-translation: a literal back-translation can look wrong when the translation is natural. If you are unsure of a nuance in the target language, say so in the finding.
-
-Each finding's location is the string's identifier or key, if available. Its details are:
-
-```
-Source: <source text snippet>
-Translated: <translated text snippet>
-Back-translation: <the translated snippet rendered back into the source language>
-
-<Why it is an issue>
-```
+If everything is safe to ship, say so.
